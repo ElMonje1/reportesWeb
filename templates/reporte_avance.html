@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reporte de Avance</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+
+<body class="bg-light p-4">
+
+    <h2>Reporte de Avance del Proyecto {{ data.idProyecto }}</h2>
+
+    <table class="table table-bordered mt-4">
+        <tr><th>Nombre</th><td>{{ data.nombreProyecto }}</td></tr>
+        <tr><th>Porcentaje Completado</th><td>{{ data.porcentajeCompletado }}%</td></tr>
+        <tr><th>Tareas Completadas</th><td>{{ data.tareasCompletadas }} / {{ data.totalTareas }}</td></tr>
+        <tr><th>Días de Retraso</th><td>{{ data.diasRetraso }}</td></tr>
+        <tr><th>Fecha Inicio (Plan)</th><td>{{ data.fechaInicioPlan }}</td></tr>
+        <tr><th>Fecha Fin (Plan)</th><td>{{ data.fechaFinPlan }}</td></tr>
+        <tr><th>Fecha Inicio (Real)</th><td>{{ data.fechaInicioReal }}</td></tr>
+        <tr><th>Fecha Fin (Real)</th><td>{{ data.fechaFinReal }}</td></tr>
+    </table>
+
+    <h4>Cronograma</h4>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Etapa</th>
+                <th>Fecha Planificada</th>
+                <th>Fecha Real</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for etapa in data.cronograma %}
+            <tr>
+                <td>{{ etapa.etapa }}</td>
+                <td>{{ etapa.plan }}</td>
+                <td>{{ etapa.real }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <!-- Se manda a la ruta para crear, generar y guardar el XML-->
+    <a href="/reporte/avance/xml?id={{ data.idProyecto }}" class="btn btn-primary mt-3">Descargar XML</a>
+
+</body>
+</html>

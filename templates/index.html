@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Generador de Reportes</title>
+
+    <!--Bootstrap para diseño rápido-->
+    <link 
+        rel="stylesheet" 
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    >
+</head>
+
+<body class="bg-light">
+
+    <div class="container py-5">
+
+        <h1 class="text-center mb-4">Generador de Reportes</h1>
+        <p class="text-center text-muted mb-5">
+            Selecciona un reporte y genera el XML correspondiente.
+        </p>
+
+        <!--REPORTE DE AVANCE-->
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white">
+                Reporte de Avance del Proyecto
+            </div>
+            <div class="card-body">
+
+                <form action="/reporte/avance/ver" method="get" class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">ID del Proyecto</label>
+                        <input 
+                            type="number" 
+                            name="id" 
+                            class="form-control" 
+                            placeholder="Ej: 1" 
+                            required
+                        >
+                    </div>
+
+                    <div class="col-md-6 d-flex align-items-end">
+                        <button class="btn btn-primary w-100">
+                            Generar XML
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+        <!--REPORTE DE PRODUCTIVIDAD-->
+        <div class="card mb-4">
+            <div class="card-header bg-success text-white">
+                Reporte de Productividad del Equipo
+            </div>
+            <div class="card-body">
+
+                <form action="/reporte/productividad/ver" method="get" class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">ID del Equipo</label>
+                        <input 
+                            type="number" 
+                            name="id" 
+                            class="form-control" 
+                            placeholder="Ej: 1" 
+                            required
+                        >
+                    </div>
+
+                    <div class="col-md-6 d-flex align-items-end">
+                        <button class="btn btn-success w-100">
+                            Generar XML
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+        <!--REPORTE FINANCIERO-->
+        <div class="card mb-4">
+            <div class="card-header bg-warning">
+                Reporte Financiero del Proyecto
+            </div>
+            <div class="card-body">
+
+                <form action="/reporte/financiero/ver" method="get" class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">ID del Proyecto</label>
+                        <input 
+                            type="number" 
+                            name="id" 
+                            class="form-control" 
+                            placeholder="Ej: 1" 
+                            required
+                        >
+                    </div>
+
+                    <div class="col-md-6 d-flex align-items-end">
+                        <button class="btn btn-warning w-100">
+                            Generar XML
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

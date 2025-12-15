@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Reporte Financiero</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+
+<body class="bg-light p-4">
+
+    <h2>Reporte Financiero del Proyecto {{ data.idProyecto }}</h2>
+
+    <table class="table table-bordered mt-4">
+        <tr><th>Costo Estimado</th><td>{{ data.costoEstimado }}</td></tr>
+        <tr><th>Costo Real</th><td>{{ data.costoReal }}</td></tr>
+        <tr><th>Facturación</th><td>{{ data.facturacion }}</td></tr>
+        <tr><th>Balance</th><td>{{ data.balance }}</td></tr>
+    </table>
+
+    <a href="/reporte/financiero/xml?id={{ data.idProyecto }}" class="btn btn-warning mt-3">Descargar XML</a>
+
+</body>
+</html>
